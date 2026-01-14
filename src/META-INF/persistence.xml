@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd"
+             version="2.2">
+
+    <persistence-unit name="estudiantes.odb">
+        <provider>com.objectdb.jpa.Provider</provider>
+
+        <!-- Clases de entidad -->
+        <class>Entity.Estudiante</class>
+        <class>Entity.Calificacion</class>
+        <class>Entity.Curso</class>
+
+        <properties>
+            <!-- Configuración de ObjectDB -->
+
+            <!-- Nivel de logs: 0=ninguno, 1=errores, 2=warnings, 3=info, 4=debug -->
+            <property name="objectdb.temp.level" value="2"/>
+
+            <!-- Activar modo de desarrollo (más información de debug) -->
+            <property name="objectdb.temp.no-enhancement" value="true"/>
+
+            <!-- Configuración de caché -->
+            <property name="objectdb.cache.size" value="8192"/>
+
+            <!-- Mostrar SQL generado (útil para enseñar) -->
+            <property name="objectdb.log.level" value="INFO"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>
